@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión ANID · Prof. Rodrigo</title>
+<style>
+:root{--bg:#f2f2f2;--panel:#fff;--label:#777;--ink:#333;--line:#ccc;--count:#1f3c6e;--btn:#0a66cc;--btn-h:#0855aa;--foot:#f4f4f4;--warn:#b3261e}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#15181d;--panel:#1e2229;--label:#a3a9b3;--ink:#e6e8eb;--line:#3a414c;--count:#8db4f0;--btn:#2f80e0;--btn-h:#4a92e8;--foot:#252a32;--warn:#f08a82}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Arial,Helvetica,sans-serif}
+.wrap{max-width:860px;margin:24px auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.head{padding:14px 20px;border-bottom:1px solid var(--line);font-size:19px;color:var(--label);background:var(--foot)}
+.body{padding:8px 20px 4px}
+.q{margin:22px 0 30px}
+.q label{display:block;color:var(--label);font-size:14px;line-height:1.55;margin-bottom:8px}
+textarea{width:100%;height:250px;padding:10px 12px;font:14.5px/1.6 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;resize:vertical}
+textarea:focus{outline:0;border-color:#66afe9;box-shadow:0 0 0 3px rgba(102,175,233,.35)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+.count{color:var(--count);font-size:15px}
+.count.over{color:var(--warn);font-weight:bold}
+.btn{font:14px Arial,Helvetica,sans-serif;color:#fff;background:var(--btn);border:0;border-radius:4px;padding:8px 18px;cursor:pointer}
+.btn:hover{background:var(--btn-h)}
+.flag{color:var(--warn);font-size:13px;margin-top:4px}
+.foot{background:var(--foot);border-top:1px solid var(--line);padding:16px 20px;color:var(--label);font-size:13px}
+@media (max-width:600px){.wrap{margin:0;border-radius:0;border-left:0;border-right:0}.body,.head,.foot{padding-left:16px;padding-right:16px}}
+
+/* ---- barra de observaciones ---- */
+:root{--side-w:400px;--acc:#c2410c;--acc-soft:#fff4ec;--acc-line:#f3c9a8}
+@media (prefers-color-scheme: dark){:root{--acc:#fb923c;--acc-soft:#2a1d14;--acc-line:#5a3a22}}
+body{padding-right:var(--side-w)}
+.wrap{margin:24px 28px 24px auto;max-width:860px}
+@media (min-width:1300px){.wrap{margin:24px auto}}
+.side{position:fixed;top:0;right:0;bottom:0;width:var(--side-w);background:var(--panel);border-left:4px solid var(--acc);box-shadow:-6px 0 18px rgba(0,0,0,.12);display:flex;flex-direction:column;z-index:5}
+.side-head{background:var(--acc);color:#fff;padding:14px 18px}
+.side-head b{display:block;font-size:17px}
+.side-head span{font-size:13px;opacity:.92}
+.side-body{flex:1;overflow-y:auto;padding:6px 18px 12px;background:var(--acc-soft)}
+.side .q{margin:16px 0 18px}
+.side label{color:var(--label);font-size:13.5px;margin-bottom:6px}
+.side label b{color:var(--acc)}
+.side textarea{height:150px;font-size:14px;background:var(--panel);border-color:var(--acc-line)}
+.side textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(194,65,12,.25)}
+.side .count{font-size:13px}
+.side-foot{border-top:1px solid var(--acc-line);padding:12px 18px;display:flex;gap:8px;flex-wrap:wrap;background:var(--panel)}
+.btn.acc{background:var(--acc)}
+.btn.acc:hover{filter:brightness(1.08);background:var(--acc)}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.saved{font-size:12px;color:var(--label);align-self:center}
+@media (max-width:1000px){
+  body{padding-right:0}
+  .wrap{margin:0 auto}
+  .side{position:static;width:auto;border-left:0;border-top:4px solid var(--acc);box-shadow:none}
+  .side-body{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">Investigación y Objetivos de Estudio</div>
+  <div class="body">
+
+    <div class="q">
+      <label for="q1">1.- Presente una breve descripción de sus principales actividades de docencia e investigación o creación artística (de corresponder), antecedentes de postgrado y/o trayectoria laboral, destacando su rol en ellas, sus principales logros y el contexto dentro del cual se desarrollaron. De acuerdo los factores a considerar de este subcriterio del instructivo de evaluación adjunto en las bases concursales (*)</label>
+      <textarea id="q1" data-max="3000" readonly>Desde el pregrado me he formado en el análisis numérico de ecuaciones diferenciales parciales, trabajando junto al Dr. Eligio Colmenares en la Universidad del Bío-Bío.
+
+Investigación. En 2025 participé como tesista en el proyecto "Análisis de métodos de elementos finitos para problemas de acoplamiento en flujos de Brinkman y quimiotaxis", financiado por la Vicerrectoría de Investigación y Postgrado de la UBB y dirigido por el Dr. Colmenares. En ese proyecto desarrollé mi tesis de título, "Método de Elementos Finitos Mixto-Primal Semi-Aumentado para un Sistema Acoplado de Navier–Stokes y Transporte No Lineal de Microorganismos", calificada con nota 7,0. Trabajé un modelo de bioconvección en que la viscosidad depende de la concentración: lo planteé como un problema variacional mixto-primal semi-aumentado, estudié su solubilidad, implementé el método en FreeFEM++ y comprobé numéricamente las tasas de convergencia que predice la teoría. Entre enero y marzo de 2025, como ayudante de investigación, preparé los resultados que luego presenté en congresos. Hoy colaboro con el Dr. Colmenares en el artículo "Adaptive strategies based on augmented mixed FEM for the generalised bioconvection model", donde estoy a cargo de los experimentos numéricos.
+
+Congresos. Junto al Dr. Colmenares expuse estos resultados en las sesiones de análisis numérico de EDP de dos encuentros nacionales en 2025: la XXXVII Jornada de Matemática de la Zona Sur, en Talca, con "Analysis of a semi-augmented mixed-primal FEM for a generalized bioconvection model", y el XXXIII Congreso de Matemática Capricornio, en Antofagasta, con "Duality-driven a posteriori error estimates for augmented mixed FEMs in a Navier–Stokes system with microorganism transport". También asistí a la VII y VIII Escuela de Primavera en Matemática Aplicada (Concepción, 2024 y 2025).
+
+Docencia. En 2025 fui ayudante en Pedagogía en Educación Matemática: en Ecuaciones Diferenciales el primer semestre, y en Cálculo Integral y Álgebra y Trigonometría el segundo. Desde noviembre de 2026 participo en un proyecto para digitalizar los apuntes de Cálculo Integral. Ser profesor de matemática me enseñó a explicar ideas técnicas con claridad, algo que hoy también uso al escribir y presentar investigación.
+
+Rendimiento. Egresé en el primer lugar de mi generación, con nota final 6,1. Mis mejores notas están en los cursos más cercanos a mi línea: 7,0 en Análisis Matemático IV y en Ecuaciones Diferenciales y Cálculo Numérico, y 6,9 en Métodos Numéricos.
+
+Extensión. Entre enero y julio de 2026 formé parte del comité organizador del IV Seminario Estudiantil de Ecuaciones Diferenciales y Educación Matemática. Construí y mantuve el sitio web del evento, colaboré en el Espacio de Interacción Didáctica y, en el Cursillo de Actualización Docente, enseñé a otros profesores a crear actividades interactivas con HTML, CSS y JavaScript, usando la inteligencia artificial de forma responsable.</textarea>
+      <div class="row"><span class="count"></span><button class="btn" type="button" data-copy="q1">Copiar</button></div>
+    </div>
+
+    <div class="q">
+      <label for="q2">2.- Presente sus objetivos de estudio a desarrollar en el programa de Magíster, de acuerdo a Instructivo de Evaluación publicado junto con las bases concursales Anexo 1. (*)</label>
+      <textarea id="q2" data-max="3000" readonly>Objetivo general. Desarrollar y analizar métodos de elementos finitos para sistemas de ecuaciones diferenciales parciales acoplados que modelan fenómenos de interés territorial para las regiones de Ñuble y Biobío, con énfasis en el análisis de error a priori y a posteriori de sus formulaciones variacionales y en algoritmos adaptativos que aseguren simulaciones confiables y de bajo costo computacional.
+
+Objetivos específicos.
+1. Consolidar los fundamentos del área: análisis funcional, espacios de Sobolev y teoría de problemas de punto silla en espacios de Hilbert y de Banach.
+2. Analizar y comparar formulaciones mixto-primales, completamente mixtas y de Galerkin discontinuo, estableciendo su buena colocación, estabilidad y estimaciones de error a priori.
+3. Derivar estimadores de error a posteriori confiables y eficientes para el esquema seleccionado y diseñar el algoritmo adaptativo asociado.
+4. Implementar y validar los métodos mediante experimentos numéricos sobre un problema de referencia de relevancia regional, como el flujo en medios porosos o el transporte de sustancias en recursos hídricos.
+
+Estado del arte. El análisis a priori garantiza la convergencia de un método, mientras que el análisis a posteriori localiza el error y guía el refinamiento adaptativo de la malla [REF. 1]. Para sistemas acoplados no lineales, las formulaciones mixtas aproximan directamente variables físicas como esfuerzos y flujos [REF. 2], y los métodos de Galerkin discontinuo ofrecen conservación local y flexibilidad geométrica. Los estimadores a posteriori robustos para estos acoplamientos son un problema abierto.
+
+Fundamentación. Ñuble y Biobío concentran actividad agrícola, forestal e industrial dependiente de cuencas como las de los ríos Itata y Biobío, y enfrentan escasez hídrica, contaminación de cursos de agua y presión sobre acuíferos. Estos procesos se modelan con sistemas de EDP acoplados con capas límite y singularidades, donde el control del error y las mallas adaptativas reducen costos y dan confiabilidad a las predicciones.
+
+Factibilidad. La propuesta continúa la tesis de pregrado, donde se analizó e implementó en FreeFEM++ un método mixto-primal semi-aumentado, y el trabajo en estimadores a posteriori presentado en el Congreso de Matemática Capricornio 2025, guiado por el Dr. Eligio Colmenares. La línea de Análisis Numérico de EDP del programa reúne a ocho académicos del claustro, y la malla provee la base necesaria: Análisis Funcional Aplicado y Análisis y Métodos Numéricos, seguidos de Proyecto de Tesis y Tesis.
+
+Impacto. Dará autonomía para analizar distintas familias de métodos, base para un doctorado. Para la disciplina, se espera un artículo en revista indexada y código reproducible.
+
+Aporte regional. Desde una universidad estatal y regional, se formará capital humano avanzado en la zona, vinculando la investigación matemática con problemas territoriales de Ñuble y Biobío.</textarea>
+      <div class="row"><span class="count"></span><button class="btn" type="button" data-copy="q2">Copiar</button></div>
+      <div class="flag" data-flag="q2"></div>
+    </div>
+
+    <div class="q">
+      <label for="q3">3.- Presente su declaración de intereses, de acuerdo con el Instructivo de Evaluación publicado junto con las bases concursales Anexo 1. (*)</label>
+      <textarea id="q3" data-max="2000" readonly>El interés del postulante por la matemática aplicada surgió en su formación como profesor de matemática, al descubrir que una ecuación diferencial no solo se enseña: también se aproxima, y es posible demostrar cuán buena es esa aproximación. Esa pregunta, cuánto error comete un método y cómo controlarlo, se transformó en vocación con su tesis de pregrado en elementos finitos mixtos, guiada por el Dr. Eligio Colmenares.
+
+El Magíster en Matemática Aplicada de la Universidad del Bío-Bío es la continuación natural de ese camino. Su línea de Análisis Numérico de Ecuaciones Diferenciales Parciales coincide con el trabajo ya iniciado y permite mantener el mismo profesor guía, mientras que cursos como Análisis Funcional Aplicado y Análisis y Métodos Numéricos entregan la base para pasar de implementar métodos a demostrar sus propiedades con autonomía. La proyección de largo plazo es el Doctorado en Matemática Aplicada y la carrera académica.
+
+La capacidad de completar el grado en el plazo está respaldada por antecedentes concretos: primer lugar de su generación, con sus mejores notas en análisis y numérico; participación en un proyecto de investigación; dos presentaciones en congresos nacionales y un artículo en preparación. La formación pedagógica suma disciplina, experiencia docente y capacidad para comunicar ideas técnicas.
+
+El postulante se formó y reside en Ñuble, y busca que su trabajo aporte a los problemas de su región, tanto en la investigación como en la formación de estudiantes y profesores. En 2026 no pudo ingresar al programa por razones económicas y familiares; la Beca de Magíster Nacional permitiría una dedicación completa a los estudios y la obtención del grado en el tiempo comprometido.</textarea>
+      <div class="row"><span class="count"></span><button class="btn" type="button" data-copy="q3">Copiar</button></div>
+    </div>
+
+  </div>
+  <div class="foot">Estimado profesor: escriba sus observaciones en la barra derecha y presione <b>Enviar observaciones</b>. Llegan directamente a Bastiani. Si sugiere un cambio de redacción, puede copiar el fragmento y escribir la nueva versión en la casilla de observaciones.</div>
+</div>
+<script>
+(function(){
+  var KEY='anid-respuestas-Prof_Rodrigo', saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+  [].forEach.call(document.querySelectorAll('textarea'),function(t){
+    var max=+t.dataset.max, c=t.parentNode.querySelector('.count'), flag=document.querySelector('[data-flag="'+t.id+'"]');
+    if(saved[t.id]!=null) t.value=saved[t.id];
+    function upd(){
+      var left=max-t.value.length;
+      c.textContent= left>=0 ? 'Quedan '+left+' caracteres.' : 'Te pasas por '+(-left)+' caracteres.';
+      c.className='count'+(left<0?' over':'');
+      if(flag){ var n=(t.value.match(/\[REF\. ?\d\]/g)||[]).length; flag.textContent = n ? 'Reemplaza '+(n===1?'el marcador [REF.]':'los '+n+' marcadores [REF.]')+' por citas reales antes de pegar.' : ''; }
+    }
+    t.addEventListener('input',function(){ saved[t.id]=t.value; try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} upd(); });
+    upd();
+  });
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.copy);
+      function ok(){ b.textContent='Copiado'; setTimeout(function(){ b.textContent='Copiar'; },1500); }
+      if(navigator.clipboard){ navigator.clipboard.writeText(t.value).then(ok,function(){ t.select(); document.execCommand('copy'); ok(); }); }
+      else { t.select(); document.execCommand('copy'); ok(); }
+    });
+  });
+})();
+</script>
+
+<aside class="side" aria-label="Observaciones y/o Comentarios">
+  <div class="side-head"><b>Observaciones y/o Comentarios</b><span>Prof. Rodrigo</span></div>
+  <div class="side-body">
+    <div class="q">
+      <label for="c1">Observaciones y/o Comentarios · <b>Pregunta 1 · Trayectoria</b></label>
+      <textarea id="c1" class="obs" placeholder="Escriba aquí sus observaciones..."></textarea>
+    </div>
+    <div class="q">
+      <label for="c2">Observaciones y/o Comentarios · <b>Pregunta 2 · Objetivo de estudio</b></label>
+      <textarea id="c2" class="obs" placeholder="Escriba aquí sus observaciones..."></textarea>
+    </div>
+    <div class="q">
+      <label for="c3">Observaciones y/o Comentarios · <b>Pregunta 3 · Declaración de intereses</b></label>
+      <textarea id="c3" class="obs" placeholder="Escriba aquí sus observaciones..."></textarea>
+    </div>
+    <div class="q">
+      <label for="cg">Comentarios generales · <b>Toda la postulación</b></label>
+      <textarea id="cg" class="obs" placeholder="Escriba aquí sus observaciones..."></textarea>
+    </div>
+  </div>
+  <div class="side-foot">
+    <button class="btn acc" type="button" id="send">Enviar observaciones</button>
+    <button class="btn ghost" type="button" id="dl">Descargar copia</button>
+    <span class="saved" id="saved">Al presionar Enviar, sus observaciones llegan directamente a Bastiani.</span>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var KEY='anid-obs-Prof_Rodrigo', PROF='Prof. Rodrigo', saved={};
+  try{ saved=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){}
+  var obs=[].slice.call(document.querySelectorAll('textarea.obs')), st=document.getElementById('saved');
+  obs.forEach(function(t){
+    if(saved[t.id]!=null) t.value=saved[t.id];
+    t.addEventListener('input',function(){
+      saved[t.id]=t.value;
+      try{ localStorage.setItem(KEY,JSON.stringify(saved)); st.textContent='Guardado '+new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})+' en este equipo.'; }
+      catch(e){ st.textContent='No se pudo guardar: use Descargar.'; }
+    });
+  });
+  function label(id){ return document.querySelector('label[for="'+id+'"] b').textContent; }
+  function informe(){
+    var L=['OBSERVACIONES Y/O COMENTARIOS — '+PROF,'Postulación Beca de Magíster Nacional ANID 2027','Fecha: '+new Date().toLocaleDateString('es-CL'),''];
+    obs.forEach(function(t){ L.push('== '+label(t.id)+' =='); L.push(t.value.trim()||'(sin comentarios)'); L.push(''); });
+    L.push('',' ---- TEXTOS REVISADOS ----','');
+    ['q1','q2','q3'].forEach(function(id,i){ L.push('== Pregunta '+(i+1)+' =='); L.push(document.getElementById(id).value); L.push(''); });
+    return L.join('\r\n');
+  }
+  document.getElementById('dl').addEventListener('click',function(){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['﻿'+informe()],{type:'text/plain;charset=utf-8'}));
+    a.download='Comentarios_Prof_Rodrigo.txt'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSf_EoP7frt__NKu_KkC7nYRkjpcnr9YYgzV4GGnLmOWTB5oYQ/formResponse';
+  var ENTRY={nombre:'entry.814643475',c1:'entry.1963488409',c2:'entry.872260966',c3:'entry.1914770835',cg:'entry.474245476'};
+  document.getElementById('send').addEventListener('click',function(){
+    var b=this;
+    if(!obs.some(function(t){ return t.value.trim(); })){ st.textContent='Escriba al menos una observación antes de enviar.'; return; }
+    var p=new URLSearchParams(); p.append(ENTRY.nombre,PROF);
+    obs.forEach(function(t){ p.append(ENTRY[t.id], t.value.trim()); });
+    b.disabled=true; b.textContent='Enviando...';
+    fetch(FORM,{method:'POST',mode:'no-cors',body:p}).then(function(){
+      b.textContent='Enviado ✓'; st.textContent='Observaciones enviadas el '+new Date().toLocaleString('es-CL')+'. ¡Muchas gracias! Si agrega algo más, puede volver a enviar.';
+      setTimeout(function(){ b.disabled=false; b.textContent='Enviar de nuevo'; },2500);
+    },function(){
+      b.disabled=false; b.textContent='Enviar observaciones'; st.textContent='No se pudo enviar (¿sin conexión?). Intente de nuevo o use Descargar copia.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
